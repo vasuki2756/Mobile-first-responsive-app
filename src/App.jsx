@@ -144,7 +144,7 @@ const OrientationApp = () => {
         setWeatherError(null);
         
         try {
-          const API_KEY = '44fa81887bcb3e37b1aeb88abaedf824';
+          const API_KEY = '698c08a9f0afae24eca713eb6399aeaf';
           const response = await fetch(
             `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(weatherCity)}&appid=${API_KEY}&units=metric`
           );
@@ -649,17 +649,24 @@ const OrientationApp = () => {
   );
 
   // Main return - show HomeScreen first, then feature screens
-  return showHomeScreen ? (
-    <HomeScreen />
-  ) : orientation === 'portrait-primary' ? (
-    <AlarmComponent />
-  ) : orientation === 'landscape-primary' ? (
-    <StopwatchComponent />
-  ) : orientation === 'portrait-secondary' ? (
-    <TimerComponent />
-  ) : (
-    <WeatherComponent />
+    return (
+    <>
+      {showHomeScreen ? (
+        <HomeScreen />
+      ) : orientation === 'portrait-primary' ? (
+        <AlarmComponent />
+      ) : orientation === 'landscape-primary' ? (
+        <StopwatchComponent />
+      ) : orientation === 'portrait-secondary' ? (
+        <TimerComponent />
+      ) : orientation === 'landscape-secondary' ? (
+        <WeatherComponent />
+      ) : (
+        <HomeScreen />
+      )}
+    </>
   );
 };
 
 export default OrientationApp;
+
